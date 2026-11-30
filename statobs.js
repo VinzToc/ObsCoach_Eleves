@@ -1,6 +1,6 @@
-/* StatObs Élèves (Applis EPS Élèves) – fonctions communes : séance en cours,
+/* StatObs Élèves (MesAppsEPS Élève) – fonctions communes : séance en cours,
    identification observateur / élève observé, fichier .xlsx au nom de l'élève observé
-   au format type « Mes Apps EPS », installation PWA. 100 % local, aucune base élèves. */
+   au format type « MesAppsEPS Prof », installation PWA. 100 % local, aucune base élèves. */
 (function () {
   'use strict';
 
@@ -23,7 +23,7 @@
     setTimeout(() => n.remove(), 3500);
   };
 
-  /* Identité au format Pronote / Mes Apps EPS : NOM en majuscules, Prénom capitalisé */
+  /* Identité au format Pronote / MesAppsEPS Prof : NOM en majuscules, Prénom capitalisé */
   S.fixNom = v => String(v || '').trim().replace(/\s+/g, ' ').toUpperCase();
   S.fixPrenom = v => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase()
     .replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
@@ -34,9 +34,9 @@
   const ascii = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9-]+/g, '_').replace(/^_+|_+$/g, '');
   S.fileName = f => { const e = f.joueurs[0]; return `StatObs_${ascii(e.n)}_${ascii(e.p)}_${ascii(e.classe)}_${StatObsBilan.dateOf(f)}.xlsx`; };
 
-  /* Fichier de sauvegarde (format Mes Apps EPS « fichier d'un élève », sans feuille Élèves) :
+  /* Fichier de sauvegarde (format MesAppsEPS Prof « fichier d'un élève », sans feuille Élèves) :
      statobs (une ligne au nom de l'élève observé) + _meta. Le professeur l'importe dans StatObs ou
-     Mes Apps EPS : la ligne est rattachée à l'élève par Nom + Prénom + Classe. */
+     MesAppsEPS Prof : la ligne est rattachée à l'élève par Nom + Prénom + Classe. */
   S.exportXlsx = async f => {
     const B = StatObsBilan, e = f.joueurs[0], o = f.observateurs[0];
     const blob = EPSXLSX.build([

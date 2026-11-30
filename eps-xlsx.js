@@ -1,5 +1,5 @@
 /* eps-xlsx.js — lecture / écriture de classeurs .xlsx, 100 % local et hors ligne.
-   Écriture au format type « Mes Apps EPS » : feuille « Élèves », une feuille par
+   Écriture au format type « MesAppsEPS Prof » : feuille « Élèves », une feuille par
    application (mode « lignes »), feuille cachée « _meta », cellules inlineStr,
    archive zip non compressée, en-têtes en gras sur fond bleu clair. */
 (function () {
@@ -145,7 +145,7 @@
   const serialToFr = n => { const d = new Date(Math.round((n - 25569) * 864e5)); const p = k => String(k).padStart(2, '0');
     return `${p(d.getUTCDate())}/${p(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`; };
 
-  /* Feuille « Élèves » d'un classeur Mes Apps EPS → texte CSV (pour EPS.importCSV) */
+  /* Feuille « Élèves » d'un classeur MesAppsEPS Prof → texte CSV (pour EPS.importCSV) */
   function elevesToCSV(sheets) {
     const nm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
     const sh = sheets.find(s => nm(s.name) === 'eleves') || sheets.find(s => !s.hidden && s.rows.some(r => r.some(v => nm(v) === 'classe'))) || sheets[0];

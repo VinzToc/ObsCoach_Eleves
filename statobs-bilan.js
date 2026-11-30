@@ -841,7 +841,7 @@
   }
   const msOf = f => f.durationMs || ((f.timestamp && f.id) ? f.timestamp - f.id : 0);
 
-  /* ── Ligne de la feuille « statobs » (mode lignes du fichier Mes Apps EPS) ── */
+  /* ── Ligne de la feuille « statobs » (mode lignes du fichier MesAppsEPS Prof) ── */
   const p2 = n => String(n).padStart(2, '0');
   const dateOf = f => { const d = new Date(f.id); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
   const timeOf = f => { const d = new Date(f.id); return `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
